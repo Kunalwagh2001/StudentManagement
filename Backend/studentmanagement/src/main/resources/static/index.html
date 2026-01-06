@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Student & Department Dashboard</h1>
+
+    <div class="grid">
+      <!-- Department Form -->
+      <div class="card">
+        <h2>Add Department</h2>
+        <input type="text" id="depName" placeholder="Department Name" />
+        <input type="number" id="depIntake" placeholder="Intake" />
+        <button onclick="addDepartment()">Add</button>
+      </div>
+
+      <!-- Student Form -->
+      <div class="card">
+        <h2>Add Student</h2>
+        <input type="text" id="fname" placeholder="First Name" />
+        <input type="text" id="lname" placeholder="Last Name" />
+        <input type="number" id="conno" placeholder="Contact Number" />
+        <select id="departmentSelect"></select>
+        <button onclick="addStudent()">Add</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Department Table -->
+      <div class="card">
+        <h2>Departments</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Intake</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="departmentsTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Student Table -->
+      <div class="card">
+        <h2>Students</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Contact</th><th>Department</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="studentsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

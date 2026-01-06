@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Department Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 6px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: green;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      display: none;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <h2>Department Dashboard</h2>
+  <div class="container">
+
+    <!-- Add Section -->
+    <div class="section">
+      <h3>Add Department</h3>
+      <input type="text" id="depName" placeholder="Department Name">
+      <input type="number" id="depIntake" placeholder="Intake">
+      <button onclick="addDepartment()">Add Department</button>
+    </div>
+
+    <!-- Update Section -->
+    <div class="section">
+      <h3>Update Department (by ID)</h3>
+      <input type="number" id="updateDepId" placeholder="Department ID">
+      <input type="text" id="updateDepName" placeholder="New Department Name">
+      <input type="number" id="updateDepIntake" placeholder="New Intake">
+      <button onclick="updateDepartment()">Update Department</button>
+    </div>
+
+    <!-- Delete Section -->
+    <div class="section">
+      <h3>Delete Department (by ID)</h3>
+      <input type="number" id="deleteDepId" placeholder="Department ID">
+      <button onclick="deleteDepartment()">Delete Department</button>
+    </div>
+
+    <!-- View Section -->
+    <div class="section">
+      <h3>All Departments</h3>
+      <button onclick="getDepartments()">Refresh List</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th>Intake</th>
+          </tr>
+        </thead>
+        <tbody id="departmentTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const baseUrl = "http://localhost:9090/api";
+
+    function showToast(msg, success = true) {
+      const toast = document.getElementById("toast");
+      toast.style.background = success ? "green" : "red";
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => toast.style.display = "none", 3000);
+    }
+
+    function addDepartment() {
+      const name = document.getElementById("depName").value;
+      const intake = document.getElementById("depIntake").value;
+
+      if (!name || !intake) {
+        showToast("Please fill all fields", false);
+        return;
+      }
+
+      const data = {
+        depnamet: name,
+        intake: parseInt(intake)
+      };
+
+      fetch(`${baseUrl}/Departments/addDepartment`, {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(res => res.json())
+        .then(() => {
+          showToast("Department added!");
+          getDepartments();
+          document.getElementById("depName").value = "";
+          document.getElementById("depIntake").value = "";
+        })
+        .catch(() => showToast("Error adding department", false));
+    }
+
+    function updateDepartment() {
+      const id = document.getElementById("updateDepId").value;
+      const name = document.getElementById("updateDepName").value;
+      const intake = document.getElementById("updateDepIntake").value;
+
+      if (!id || !name || !intake) {
+        showToast("Fill all fields to update", false);
+        return;
+      }
+
+      const data = {
+        depnamet: name,
+        intake: parseInt(intake)
+      };
+
+      fetch(`${baseUrl}/Departments/updatDepart/${id}`, {
+        method: "PUT",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(res => res.json())
+        .then(() => {
+          showToast("Department updated!");
+          getDepartments();
+          document.getElementById("updateDepId").value = "";
+          document.getElementById("updateDepName").value = "";
+          document.getElementById("updateDepIntake").value = "";
+        })
+        .catch(() => showToast("Error updating department", false));
+    }
+
+    function deleteDepartment() {
+      const id = document.getElementById("deleteDepId").value;
+
+      if (!id) {
+        showToast("Enter an ID to delete", false);
+        return;
+      }
+
+      fetch(`${baseUrl}/Departments/deletDepart/${id}`, {
+        method: "DELETE"
+      })
+        .then(() => {
+          showToast("Department deleted");
+          getDepartments();
+          document.getElementById("deleteDepId").value = "";
+        })
+        .catch(() => showToast("Failed to delete department", false));
+    }
+
+    function getDepartments() {
+      fetch(`${baseUrl}/Departments/getallDepartment`)
+        .then(res => res.json())
+        .then(data => {
+          const table = document.getElementById("departmentTable");
+          table.innerHTML = data.map(dep =>
+            `<tr><td>${dep.id}</td><td>${dep.depnamet}</td><td>${dep.intake}</td></tr>`
+          ).join('');
+        })
+        .catch(() => showToast("Error loading departments", false));
+    }
+
+    window.onload = getDepartments;
+  </script>
+</body>
+</html>

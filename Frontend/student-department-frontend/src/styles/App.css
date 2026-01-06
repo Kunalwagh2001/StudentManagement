@@ -1,0 +1,136 @@
+/* App.css - Global Styles with Dark Mode Support */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+:root {
+  --primary: #4e54c8;
+  --accent: #8f94fb;
+  --text-light: #f9fafb;
+  --text-dark: #2c3e50;
+  --bg-light: #ffffff;
+  --bg-soft: #f9fafb;
+  --bg-dark: #121212;
+  --card-dark: #1f1f1f;
+  --highlight: #ffeaa7;
+}
+
+/* Container for all pages */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main content */
+.page-content {
+  flex: 1;
+  padding: 2rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Fade animation on page load */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dark Mode Global Styles */
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: #e0e0e0;
+}
+
+body.dark-mode a {
+  color: #90caf9;
+}
+
+body.dark-mode .navbar {
+  background: linear-gradient(to right, #0f2027, #203a43);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+body.dark-mode .page-content,
+body.dark-mode .home-container,
+body.dark-mode .students-container,
+body.dark-mode .departments-container {
+  background-color: var(--bg-dark);
+  color: #e0e0e0;
+}
+
+body.dark-mode .student-form-card,
+body.dark-mode .department-form-card,
+body.dark-mode .content-container,
+body.dark-mode .feature-card,
+body.dark-mode .modal,
+body.dark-mode .search-bar {
+  background-color: var(--card-dark);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #292929;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+  border-color: #90caf9;
+  box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.2);
+}
+
+body.dark-mode .btn,
+body.dark-mode .glow-btn {
+  background-color: #333;
+  color: #fff;
+  border-color: #444;
+}
+
+body.dark-mode .btn:hover,
+body.dark-mode .glow-btn:hover {
+  background-color: #444;
+  box-shadow: 0 4px 10px rgba(144, 202, 249, 0.4);
+}
+
+body.dark-mode .home-footer,
+body.dark-mode .footer-contact {
+  background: #1f1f1f;
+  color: #ccc;
+}
+
+body.dark-mode .footer-links a {
+  color: #90caf9;
+}
+
+/* Dark Mode Toggle Button */
+.dark-toggle {
+  margin-left: 1.5rem;
+  font-size: 1.3rem;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.dark-toggle:hover {
+  transform: scale(1.2);
+  color: #ffd700;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 1.2rem;
+  }
+
+  .dark-toggle {
+    font-size: 1.2rem;
+    margin-left: 1rem;
+  }
+}

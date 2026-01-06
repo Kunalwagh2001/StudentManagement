@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+.add-student-container {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #edf2fb, #e0e7ff);
+  padding: 2rem;
+}
+
+.student-form-card {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.student-form-card input,
+.student-form-card select {
+  width: 100%;
+  padding: 0.55rem 0.9rem;       /* Smaller vertical padding */
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 0.95rem;
+  height: 42px;                  /* Fixed height */
+  box-sizing: border-box;
+}
+.student-form-card input:focus,
+.student-form-card select:focus {
+  border-color: #4e54c8;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.15);
+  outline: none;
+}
+
+.form-header {
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+
+.glow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(to right, #4e54c8, #8f94fb);
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 15px rgba(78, 84, 200, 0.3);
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.glow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(78, 84, 200, 0.4);
+}
+
+.toast-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #48bfe3;
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-weight: 500;
+}
+
+.toast-message.error {
+  background: #ef476f;
+}
+
+body.dark-mode .add-student-container {
+  background: #121212;
+}
+
+body.dark-mode .student-form-card {
+  background: #1e1e1e;
+  color: #fff;
+}
+
+body.dark-mode .student-form-card input,
+body.dark-mode .student-form-card select {
+  background: #2c2c2c;
+  color: #fff;
+  border-color: #444;
+}
+
+body.dark-mode .student-form-card input:focus,
+body.dark-mode .student-form-card select:focus {
+  border-color: #90caf9;
+  box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.2);
+}
+
+body.dark-mode .glow-btn {
+  background: linear-gradient(to right, #6c63ff, #4ea8de);
+}

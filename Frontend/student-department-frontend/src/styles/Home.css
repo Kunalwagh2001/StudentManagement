@@ -1,0 +1,256 @@
+/* ========== LIGHT MODE ========== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+.home-container {
+  
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+   font-family: 'Poppins', sans-serif;
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #f9fafb;
+  clip-path: ellipse(75% 100% at center top);
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-text {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.welcome-text span {
+  color: #ffeaa7;
+}
+
+.intro-text {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.home-image {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* ===== Features ===== */
+.features-section {
+  padding: 80px 20px;
+  text-align: center;
+  background: #f9fafb;
+}
+
+.features-section h2 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.features-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #4e54c8, #8f94fb);
+  border-radius: 2px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(78, 84, 200, 0.2);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(78, 84, 200, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: #4e54c8;
+}
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ===== Footer ===== */
+.home-footer {
+  padding: 40px 20px;
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+}
+
+.footer-contact {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.footer-contact p {
+  margin: 4px 0;
+}
+
+.footer-contact a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #8f94fb;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffeaa7;
+}
+
+.footer-links span {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== DARK MODE ========== */
+
+body.dark-mode .home-container {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .hero-section {
+  background: linear-gradient(to right, #141e30, #243b55);
+}
+
+body.dark-mode .hero-section::before {
+  background: #121212;
+}
+
+body.dark-mode .features-section {
+  background: #1c1c1c;
+}
+
+body.dark-mode .features-section h2 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .feature-card {
+  background: #232323;
+  color: #f0f0f0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .feature-card h3 {
+  color: #f1f1f1;
+}
+
+body.dark-mode .feature-icon {
+  background: rgba(144, 202, 249, 0.1);
+  color: #90caf9;
+}
+
+body.dark-mode .home-footer {
+  background: #1a1a1a;
+  color: #ccc;
+}
+
+body.dark-mode .footer-contact a {
+  color: #90caf9;
+}
+
+body.dark-mode .footer-links a {
+  color: #90caf9;
+}
+
+body.dark-mode .footer-links a:hover {
+  color: #ffeaa7;
+}
+
+@media (max-width: 768px) {
+  .welcome-text {
+    font-size: 2rem;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+  }
+
+  .home-image {
+    width: 140px;
+  }
+
+  .features-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.2rem;
+  }
+}
